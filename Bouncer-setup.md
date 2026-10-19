@@ -32,7 +32,17 @@ ircnet {
 ## 2. CTCP AVATAR に Tiarra が答える（任意）
 Tiarra に AVATAR に答えるモジュールを足すと、CayenChat を閉じているときや、ほかのクライアントでつないでいるときも、Tiarra が画像の URL を答えます。
 
-次の内容を、Tiarra の `module/CTCP/Avatar.pm` として保存します。
+次の内容を `CTCP/Avatar.pm` として保存します。置き場所は、Tiarra の入れ方によって変わります。
+
+- **ソースから入れた Tiarra**：Tiarra のディレクトリの `module/CTCP/Avatar.pm`。
+- **Debian の `tiarra` パッケージ**：パッケージのファイル（`/usr/share/tiarra/module/`）には足さず、自分のディレクトリに置きます。
+  1. `~/.tiarra/module/CTCP/Avatar.pm` に保存します。
+  2. Perl がそこを探すように、環境変数 `PERL5LIB` を付けて起動します。
+     ```
+     PERL5LIB=$HOME/.tiarra/module tiarra
+     ```
+     `/usr/bin/tiarra` は `~/.tiarra`（`TIARRADIR`）に移って `/usr/share/tiarra/tiarra` を動かすだけのスクリプトなので、環境変数はそのまま引き継がれます。systemd などから起動している場合は、そちらの設定に `PERL5LIB` を足してください。
+  - Debian 13 の `tiarra` 20100212+r39209-9 で、この方法でモジュールが読み込まれ、AVATAR に答えることを確かめました。
 
 ```perl
 # -----------------------------------------------------------------------------
